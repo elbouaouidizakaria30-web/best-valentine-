@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Be my Valentine 💘</title>
+
+  <!-- Elegant romantic font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#ffe4ec;
+      --card:#ffffffee;
+      --text:#2b2b2b;
+      --accent:#ff6f91;
+      --accent2:#ff9aaf;
+      --shadow: 0 18px 60px rgba(255,111,145,.25);
+      --radius: 24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, var(--bg1), transparent 60%),
+        linear-gradient(180deg, #fff, #fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    /* Hearts background */
+    #hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      opacity:.25;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(40vh) rotate(0deg); }
+      to{ transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    /* Main card */
+    .card{
+      width:min(560px, 92vw);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 22px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+
+    h1{
+      margin: 14px 0 22px;
+      font-size: clamp(26px, 4vw, 36px);
+    }
+
+    .playground{
+      position:relative;
+      height:170px;
+      border-radius:18px;
+      background:#fff5f8;
+      border:1px dashed #ff9aaf;
+      overflow:hidden;
+    }
+
+    .btn{
+      position:absolute;
+      border:none;
+      border-radius:14px;
+      padding:14px 18px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+      user-select:none;
+    }
+
+    #yesBtn{
+      background: linear-gradient(135deg, #ff6f91, #ff9aaf);
+      color:white;
+    }
+
+    #noBtn{
+      background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+      color:#7a2e3a;
+    }
+
+    .footer{
+      margin-top:16px;
+      font-size:13px;
+      opacity:.8;
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:10;
+      padding:18px;
+    }
+    .overlay.show{display:flex}
+
+    .modal{
+      background:white;
+      border-radius:26px;
+      padding:26px;
+      width:min(500px,90vw);
+      text-align:center;
+      box-shadow:0 20px 80px rgba(0,0,0,.35);
+    }
+
+    .modal h2{
+      font-family:'Playfair Display', serif;
+      color:#ff6f91;
+      font-weight:600;
+      letter-spacing:0.5px;
+      margin-bottom:6px;
+    }
+
+    .close{
+      margin-top:18px;
+      padding:12px 18px;
+      border:none;
+      border-radius:14px;
+      background:#ff6f91;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      display:none;
+      z-index:9;
+    }
+    .confetti.show{display:block}
+    .confetti i{
+      position:absolute;
+      width:10px;
+      height:16px;
+      opacity:.9;
+      animation: fall 900ms linear forwards;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(540deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+  <h1>Dou3Dou3a, will you be my Valentine? 💘</h1>
+
+  <div class="playground" id="arena">
+    <button class="btn" id="yesBtn" type="button">YES babe 💗</button>
+    <button class="btn" id="noBtn" type="button">NO sorry 😔</button>
+  </div>
+
+  <div class="footer">
+    With love 🤍<br>
+    <strong>—habubek Zakaria</strong>
+  </div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>OLALAA i love u 🤍</h2>
+    <div style="font-size:22px; margin-bottom:10px;">💗</div>
+    <p>Best decision ever. haha wakha makanch endek khiyar akher</p>
+    <button class="close" id="closeBtn" type="button">tsenay cadeau ahabubati le 14</button>
+  </div>
+</div>
+
+<script>
+  /* Hearts */
+  const heartsWrap = document.getElementById("hearts");
+  const emojis = ["💗","💖","💘","💕"];
+  for(let i=0;i<16;i++){
+    const h = document.createElement("div");
+    h.className="heart";
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100+"vw";
+    h.style.top = (40 + Math.random()*80) + "vh";
+    h.style.fontSize = (20 + Math.random()*24) + "px";
+    h.style.animationDuration = (6 + Math.random()*8) + "s";
+    h.style.animationDelay = (-Math.random()*10) + "s";
+    heartsWrap.appendChild(h);
+  }
+
+  const arena = document.getElementById("arena");
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+
+  function setPositions(){
+    const a = arena.getBoundingClientRect();
+    yesBtn.style.left = Math.round(a.width * 0.22) + "px";
+    yesBtn.style.top  = Math.round(a.height * 0.62) + "px";
+    noBtn.style.left  = Math.round(a.width * 0.62) + "px";
+    noBtn.style.top   = Math.round(a.height * 0.62) + "px";
+  }
+  window.addEventListener("load", setPositions);
+  window.addEventListener("resize", setPositions);
+
+  function moveNo(){
+    const a = arena.getBoundingClientRect();
+    const x = 8 + Math.random() * (a.width - noBtn.offsetWidth - 16);
+    const y = 8 + Math.random() * (a.height - noBtn.offsetHeight - 16);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseenter", moveNo);
+  arena.addEventListener("mousemove", e => {
+    const b = noBtn.getBoundingClientRect();
+    const d = Math.hypot(
+      (b.left + b.width/2) - e.clientX,
+      (b.top + b.height/2) - e.clientY
+    );
+    if(d < 120) moveNo();
+  });
+
+  const overlay = document.getElementById("overlay");
+  const confetti = document.getElementById("confetti");
+
+  yesBtn.addEventListener("click", () => {
+    overlay.classList.add("show");
+    confetti.classList.add("show");
+
+    for(let i=0;i<40;i++){
+      const c = document.createElement("i");
+      c.style.left = Math.random()*100+"vw";
+      c.style.background = Math.random()>.5 ? "#ff6f91" : "#ff9aaf";
+      confetti.appendChild(c);
+      setTimeout(()=>c.remove(),1000);
+    }
+  });
+
+  document.getElementById("closeBtn").onclick = () => {
+    overlay.classList.remove("show");
+    confetti.classList.remove("show");
+  };
+</script>
+
+</body>
+</html>
